@@ -2,7 +2,7 @@
 
 [Back to the case study](../README.md)
 
-No More Later was developed and tested as an iOS app prototype. I used Claude Code for much of the AI-assisted development, with additional assistance from Codex. My work included defining the product, refining the experience, integrating services, testing real-device workflows, and iterating on issues encountered during development.
+No More Later was developed with React Native and Expo and tested as an iOS app prototype. The confirmed development stack included Supabase, OpenAI for photo verification, RevenueCat, Resend and Netlify. I used Claude Code for much of the AI-assisted development, with additional assistance from Codex. My work included defining the product, refining the experience, integrating services, testing real-device workflows, and iterating on issues encountered during development.
 
 ## App Store Connect / TestFlight
 

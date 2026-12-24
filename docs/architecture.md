@@ -6,15 +6,18 @@
 
 | Component | What it does | Evidence |
 | --- | --- | --- |
-| iOS client | Presents tasks, routines, proof and blocking state; handles device authorization and user interactions | Product previews and project development history |
+| React Native + Expo (iOS client) | Presents tasks, routines, proof and blocking state; handles device authorization and user interactions | Founder-confirmed framework, product previews and development history |
 | Apple Screen Time integration | Enforces restrictions on the device; unlocks must be managed by the app's device-side logic | Development history and blocking screen preview |
 | Supabase Auth | Provides user identity; the surviving schema links profile and application data to auth.users | Verified foreign keys and onboarding triggers |
 | PostgreSQL | Persists user-level task, routine, session, pass and project state | Verified table metadata |
 | Row Level Security (RLS) | Provides database-level access-policy enforcement | Enabled on all eight inspected public tables; policy correctness was not audited |
 | Edge Functions | Separate website waitlist registration and unsubscription endpoints | Two deployed functions verified by name and status |
-| External AI verification | Evaluates submitted proof in the earlier app workflow | Product preview and development history; provider and transport not recovered |
+| OpenAI API | Evaluates submitted proof in the earlier app workflow | Founder-confirmed provider and product preview; exact model and transport not recovered |
+| RevenueCat | Subscription and purchase management | Founder-confirmed service; exact entitlement, billing and synchronization flow not recovered |
+| Resend | Email delivery | Founder-confirmed service; exact message types and triggering component not recovered |
+| Netlify | Web hosting | Founder-confirmed service; exact deployment configuration not recovered |
 
-The client code is unavailable. Exact SDK versions, mobile framework, network call sequence, authentication token handling, synchronization strategy and AI provider are not asserted.
+The founder confirmed React Native, Expo, OpenAI, RevenueCat, Resend and Netlify as part of the development stack. The original client code is unavailable; exact SDK versions, network call sequences, authorization handling, subscription synchronization, email initiation and deployment configuration are not asserted. Service responsibilities above describe their role at a high level rather than a verified sequence of calls.
 
 ## Verified relational model
 
@@ -100,11 +103,11 @@ The waitlist is a separate application table. A `trigger_id` field on block sess
 1. A user signs in and works with their associated profile.
 2. A task or recurring routine defines a commitment and a deadline.
 3. The iOS client coordinates restrictions through Apple Screen Time APIs.
-4. The app tracks completion state in the backend. In a photo-proof iteration, AI verification informed whether a commitment was verified.
+4. The app tracks completion state in the backend. In a photo-proof iteration, OpenAI-based verification informed whether a commitment was verified.
 5. The app reconciles recorded progress with local restrictions and blocking-session state.
 
 This is a high-level interpretation of the product behavior and surviving schema, not a recovered sequence of exact client requests. Legacy photo fields and later project-related tables coexist in the surviving schema; their presence does not prove they all shipped together.
 
 ## Verification boundaries
 
-Schema metadata, foreign keys, RLS flags, database trigger bindings and deployed Edge Function names were inspected in December 2026. No personal application records, API keys, credentials, source implementation or private endpoint details are published here.
+Schema metadata, foreign keys, RLS flags, database trigger bindings and deployed Edge Function names were inspected in December 2026. The mobile framework and additional service providers were confirmed by the founder. No personal application records, API keys, credentials, source implementation or private endpoint details are published here.
